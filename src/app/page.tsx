@@ -40,7 +40,7 @@ async function getUsers(): Promise<User[]> {
 }
 
 export default async function Home() {
-    const layout = cookies().get("react-resizable-panels:layout");
+    const layout = (await cookies()).get("react-resizable-panels:layout");
     const defaultLayout = layout ? JSON.parse(layout.value) : undefined;
 
     const { isAuthenticated } = getKindeServerSession();
