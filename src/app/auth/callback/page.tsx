@@ -3,6 +3,7 @@ import { checkAuthStatus } from "@/actions/auth.actions";
 import { useQuery } from "@tanstack/react-query";
 import { Loader } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 const Page = () => {
 	const router = useRouter();
@@ -11,7 +12,9 @@ const Page = () => {
 		queryFn: async () => await checkAuthStatus(),
 	});
 
-	if (data?.success) router.push("/");
+	useEffect(() => {
+		if (data?.success) router.replace("/");
+	}, [data?.success, router]);
 
 	return (
 		<div className='mt-20 w-full flex justify-center'>
