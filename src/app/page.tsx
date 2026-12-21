@@ -22,6 +22,10 @@ async function getUsers(): Promise<User[]> {
     } while (cursor !== "0");
     // user:123 user:456 user:789
 
+    if (userKeys.length === 0) {
+        return [];
+    }
+
     const { getUser } = getKindeServerSession();
     const currentUser = await getUser();
 
